@@ -1,4 +1,5 @@
 # 🚑 GoldenRoute Mumbai
+
 > **Working local simulation** — [Start, test and configure GoldenRoute](LOCAL.md). The running pilot uses fictional hospitals and synthetic ranking. The sections below describe the wider product design.
 
 ### Taking Every Patient to the Ready Hospital, Not Just the Nearest.
@@ -38,6 +39,7 @@ During medical emergencies, ambulances may face difficulties identifying the mos
 Choosing the nearest hospital does not necessarily mean choosing the right hospital.
 
 A hospital may lack:
+
 - Available ICU beds.
 - Required medical specialists.
 - Emergency treatment facilities.
@@ -65,6 +67,7 @@ It also enables hospitals to receive advance emergency alerts, confirm their abi
 ## ✨ Key Features
 
 ### 🚑 1. Ambulance Management
+
 - Register emergency cases.
 - Capture patient emergency details.
 - Obtain the ambulance's current GPS location.
@@ -72,6 +75,7 @@ It also enables hospitals to receive advance emergency alerts, confirm their abi
 - Track emergency status.
 
 ### 🏥 2. Hospital Readiness Management
+
 - Maintain hospital location and contact information.
 - Track reported ICU bed availability.
 - Store specialist and facility information.
@@ -79,37 +83,43 @@ It also enables hospitals to receive advance emergency alerts, confirm their abi
 - Update hospital readiness information.
 
 ### 🧠 3. Intelligent Hospital Matching
+
 - Identify the medical requirements of an emergency case.
 - Filter hospitals based on required facilities and specialists.
 - Consider reported bed and resource availability.
 - Rank suitable hospitals using clinical suitability, data freshness, and travel time.
 
 ### 🗺️ 4. Geospatial Search and Navigation
+
 - Locate nearby hospitals using geographical coordinates.
 - Calculate road routes using OpenStreetMap-based routing.
 - Estimate travel time and distance.
 - Display ambulance routes on an interactive map.
 
 ### 🌧️ 5. Weather and Rainfall Awareness
+
 - Retrieve rainfall and weather information.
 - Identify weather conditions that may affect emergency travel.
 - Provide additional context for route planning.
 
-*Weather information is not equivalent to verified street-level flood detection.*
+_Weather information is not equivalent to verified street-level flood detection._
 
 ### 📢 6. Hospital Pre-Alert System
+
 - Send emergency information to selected hospitals.
 - Share estimated ambulance arrival time.
 - Allow hospitals to accept or decline an incoming case.
 - Recommend another suitable hospital if the selected hospital declines.
 
 ### ⚡ 7. Real-Time Communication
+
 - Live emergency status updates.
 - Ambulance location updates.
 - Hospital acceptance notifications.
 - Dispatcher and hospital communication using Socket.IO.
 
 ### 👨‍👩‍👧 8. Family Tracking
+
 - Provide authorized family members with emergency updates.
 - Display the selected destination hospital.
 - Show estimated arrival time.
@@ -179,24 +189,24 @@ Live Tracking & Notifications
 
 ## 🛠️ Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React.js, Vite |
-| Mobile Application | Capacitor |
-| Styling | Tailwind CSS |
-| Backend | Node.js, Express.js |
-| Database | PostgreSQL |
-| Geospatial Database | PostGIS |
-| Real-Time Communication | Socket.IO |
-| Authentication | JWT, bcryptjs |
-| Input Validation | Zod |
-| Maps | Leaflet, OpenStreetMap |
-| Road Routing | OSRM |
-| Weather Data | Open-Meteo |
-| Machine Learning | Python, Scikit-learn |
-| Data Processing | Pandas, NumPy |
-| Development Tools | VS Code, Android Studio |
-| Version Control | Git, GitHub |
+| Component               | Technology              |
+| ----------------------- | ----------------------- |
+| Frontend                | React.js, Vite          |
+| Mobile Application      | Capacitor               |
+| Styling                 | Tailwind CSS            |
+| Backend                 | Node.js, Express.js     |
+| Database                | PostgreSQL              |
+| Geospatial Database     | PostGIS                 |
+| Real-Time Communication | Socket.IO               |
+| Authentication          | JWT, bcryptjs           |
+| Input Validation        | Zod                     |
+| Maps                    | Leaflet, OpenStreetMap  |
+| Road Routing            | OSRM                    |
+| Weather Data            | Open-Meteo              |
+| Machine Learning        | Python, Scikit-learn    |
+| Data Processing         | Pandas, NumPy           |
+| Development Tools       | VS Code, Android Studio |
+| Version Control         | Git, GitHub             |
 
 ---
 
@@ -235,8 +245,8 @@ GoldenRoute/
 │   │   ├── middleware/
 │   │   ├── sockets/
 │   │   └── utils/
-│   │   
-│   ├── server.js   
+│   │
+│   ├── server.js
 │   ├── .env.example
 │   └── package.json
 │
@@ -254,7 +264,7 @@ GoldenRoute/
 └── README.md
 ```
 
-*The structure represents the intended project organization. Some directories and modules may be added as development progresses.*
+_The structure represents the intended project organization. Some directories and modules may be added as development progresses._
 
 ---
 
@@ -281,17 +291,17 @@ GoldenRoute uses PostgreSQL with PostGIS to store application data and perform g
 
 ### Planned Core Entities
 
-| Entity | Purpose |
-|---|---|
-| Users | Authentication and user roles |
-| Ambulances | Ambulance details and current location |
-| Hospitals | Hospital information and geographical location |
-| Hospital Resources | Beds, specialists, facilities, and equipment |
-| Emergencies | Patient emergency records |
-| Dispatches | Ambulance and hospital assignments |
-| Hospital Alerts | Hospital pre-alert requests and responses |
-| Location Updates | Ambulance location history |
-| Notifications | Emergency-related notifications |
+| Entity             | Purpose                                        |
+| ------------------ | ---------------------------------------------- |
+| Users              | Authentication and user roles                  |
+| Ambulances         | Ambulance details and current location         |
+| Hospitals          | Hospital information and geographical location |
+| Hospital Resources | Beds, specialists, facilities, and equipment   |
+| Emergencies        | Patient emergency records                      |
+| Dispatches         | Ambulance and hospital assignments             |
+| Hospital Alerts    | Hospital pre-alert requests and responses      |
+| Location Updates   | Ambulance location history                     |
+| Notifications      | Emergency-related notifications                |
 
 ### Why PostgreSQL + PostGIS?
 
@@ -320,7 +330,7 @@ FROM hospitals
 ORDER BY distance_meters;
 ```
 
-*This example assumes a geography-compatible `location` column and uses sample Mumbai coordinates.*
+_This example assumes a geography-compatible `location` column and uses sample Mumbai coordinates._
 
 ---
 
@@ -328,32 +338,35 @@ ORDER BY distance_meters;
 
 The local demo serves the following endpoints. Socket.IO emits `changed` after committed mutations so clients can refresh their views.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/state` | Staff simulation state |
-| POST | `/api/sites/:id` | Update readiness, capacity and services |
-| POST | `/api/cases` | Register a case |
-| GET | `/api/cases/:id/matches` | Rank candidates |
-| POST | `/api/cases/:id` | Alert, accept, decline, depart, locate, arrive or cancel |
-| POST | `/api/family` | Read a limited update with a case ID and link token |
+| Method | Endpoint                 | Purpose                                                  |
+| ------ | ------------------------ | -------------------------------------------------------- |
+| GET    | `/api/state`             | Staff simulation state                                   |
+| POST   | `/api/sites/:id`         | Update readiness, capacity and services                  |
+| POST   | `/api/cases`             | Register a case                                          |
+| GET    | `/api/cases/:id/matches` | Rank candidates                                          |
+| POST   | `/api/cases/:id`         | Alert, accept, decline, depart, locate, arrive or cancel |
+| POST   | `/api/family`            | Read a limited update with a case ID and link token      |
 
 ## 🌐 External Services
 
-| Service | Usage |
-|---|---|
-| OpenStreetMap | Map data |
-| Leaflet | Interactive map display |
-| OSRM | Road routing and estimated travel time |
-| Open-Meteo | Weather and rainfall information |
-| Aiven | Managed PostgreSQL hosting |
+| Service       | Usage                                  |
+| ------------- | -------------------------------------- |
+| OpenStreetMap | Map data                               |
+| Leaflet       | Interactive map display                |
+| OSRM          | Road routing and estimated travel time |
+| Open-Meteo    | Weather and rainfall information       |
+| Aiven         | Managed PostgreSQL hosting             |
 
 ### OSRM
+
 Provides road-network routing and estimated travel times.
 
 ### Open-Meteo
+
 Provides weather forecasts and rainfall information that can help identify potentially adverse weather conditions.
 
 ### PostGIS
+
 Enables geographical storage and location-based database queries.
 
 ---
@@ -397,11 +410,11 @@ The platform should be developed and tested with appropriate healthcare, privacy
 
 **GitHub Repository Owner:** [@rushi147311](https://github.com/rushi147311)
 
-| Name | Role |
-|---|---|
+| Name            | Role        |
+| --------------- | ----------- |
 | Rushikesh Patil | Team Leader |
 | Omkar Prajapati | Team Member |
-| Ganesh Prabhu | Team Member |
+| Ganesh Prabhu   | Team Member |
 
 ### Project Links
 
@@ -448,3 +461,5 @@ A suitable open-source license can be added before public distribution.
 ## 🚑 GoldenRoute Mumbai
 
 **Not just the nearest hospital. The hospital ready to treat the patient.**
+
+//almost all content in this README is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
